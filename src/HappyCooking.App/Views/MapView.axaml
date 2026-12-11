@@ -56,7 +56,10 @@
           <Image Source="{Binding RegionImage}" Stretch="UniformToFill" />
           <Border Background="#B32B2A6B" VerticalAlignment="Bottom" Padding="14,6">
             <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Text="{Binding RegionName}" Classes="title onDark" FontSize="26" />
+              <!-- Long names (e.g. "Negeri Ajaib Hidangan Penutup") shrink to fit beside the weather. -->
+              <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,10,0">
+                <TextBlock Text="{Binding RegionName}" Classes="title onDark" FontSize="26" />
+              </Viewbox>
               <TextBlock Grid.Column="1" Text="{Binding WeatherText}" Classes="onDark" FontWeight="Bold" VerticalAlignment="Center" />
             </Grid>
           </Border>
@@ -112,15 +115,16 @@
                   <Grid ColumnDefinitions="Auto,*,Auto">
                     <Ellipse Width="40" Height="40" Fill="{Binding Swatch}" Stroke="{StaticResource InkBrush}" StrokeThickness="2" />
                     <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
-                      <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="{Binding Name}" Classes="heading" FontSize="18" />
-                        <Border Classes="chip" Background="{StaticResource GrapeBrush}" Padding="6,0" IsVisible="{Binding IsCreative}">
+                      <!-- Wraps so the tags drop to a second line instead of sliding under the buttons. -->
+                      <WrapPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Name}" Classes="heading" FontSize="18" Margin="0,0,6,2" TextTrimming="CharacterEllipsis" />
+                        <Border Classes="chip" Background="{StaticResource GrapeBrush}" Padding="6,0" Margin="0,0,6,2" VerticalAlignment="Center" IsVisible="{Binding IsCreative}">
                           <TextBlock Text="{svc:Tr book.creativeTag}" Classes="onDark" FontSize="11" FontWeight="Bold" />
                         </Border>
-                        <Border Classes="chip" Background="{StaticResource TomatoBrush}" Padding="6,0" IsVisible="{Binding IsFeatured}">
+                        <Border Classes="chip" Background="{StaticResource TomatoBrush}" Padding="6,0" Margin="0,0,6,2" VerticalAlignment="Center" IsVisible="{Binding IsFeatured}">
                           <TextBlock Text="{svc:Tr book.eventTag}" Classes="onDark" FontSize="11" FontWeight="Bold" />
                         </Border>
-                      </StackPanel>
+                      </WrapPanel>
                       <StackPanel Orientation="Horizontal" Spacing="2">
                         <Image Source="{Binding StarIcon}" Width="18" Opacity="{Binding Star1}" />
                         <Image Source="{Binding StarIcon}" Width="18" Opacity="{Binding Star2}" />

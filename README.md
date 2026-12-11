@@ -53,7 +53,7 @@ Chef Happy, Coco the Panda, Jenggo the Chicken Chef, Mochi the Cat, Pepper Bot, 
 |---|---|
 | Runtime | .NET 10 (C#) |
 | UI | Avalonia UI 12.1.2, CommunityToolkit.Mvvm |
-| 3D | ThreeNet 0.12 (Vibe_Graphics): Rust + wgpu core (DirectX 12, Metal, Vulkan) |
+| 3D | ThreeNet 0.13 (Vibe_Graphics): Rust + wgpu core (DirectX 12, Metal, Vulkan) |
 | Storage | SQLite (Microsoft.Data.Sqlite), JSON content |
 | Assets | Rodin MCP (3D models and 2D art), Blender (optimisation, rigging, animation) |
 | Platforms | Windows, Linux, macOS, Android, iOS |
@@ -65,7 +65,9 @@ Chef Happy, Coco the Panda, Jenggo the Chicken Chef, Mochi the Cat, Pepper Bot, 
 
 ### Quick start
 
-**Play**: download `HappyCooking-Setup-1.0.0-win-x64.exe` from the [Releases](../../releases) page and run it.
+**Play**: from the [Releases](../../releases) page download
+- Windows: `HappyCooking-Setup-1.0.1-win-x64.exe` (installer) or `HappyCooking-1.0.1-win-x64-portable.zip`
+- Android 7.0+: `HappyCooking-1.0.1-android.apk` (allow "Install unknown apps")
 
 **Build from source**:
 
@@ -98,12 +100,15 @@ tests/HappyCooking.Core.Tests
 tools/blender, tools/art  asset pipeline scripts
 assets/                   raw Rodin output (source art)
 docs/en, docs/id          documentation
+store/play                Google Play listing, graphics, screenshots
+installer                 Windows (Inno Setup) and Android build scripts
 ```
 
 ### Documentation
 
 - English: [docs/en](docs/en/index.md): [player guide](docs/en/player-guide.md), [architecture](docs/en/architecture.md), [content guide](docs/en/content-guide.md), [asset pipeline](docs/en/asset-pipeline.md), [building & release](docs/en/building-and-release.md)
 - Roadmap: [PLAN.md](PLAN.md) · Development log: [Progress.md](Progress.md)
+- Google Play kit: [store/play](store/play/README.md) · Privacy policy: [PRIVACY.md](PRIVACY.md)
 
 ### License
 
@@ -149,7 +154,7 @@ Chef Happy, Coco si Panda, Jenggo si Koki Ayam, Mochi si Kucing, Pepper Bot, dan
 |---|---|
 | Runtime | .NET 10 (C#) |
 | UI | Avalonia UI 12.1.2, CommunityToolkit.Mvvm |
-| 3D | ThreeNet 0.12 (Vibe_Graphics): inti Rust + wgpu (DirectX 12, Metal, Vulkan) |
+| 3D | ThreeNet 0.13 (Vibe_Graphics): inti Rust + wgpu (DirectX 12, Metal, Vulkan) |
 | Penyimpanan | SQLite (Microsoft.Data.Sqlite), konten JSON |
 | Aset | Rodin MCP (model 3D dan art 2D), Blender (optimasi, rigging, animasi) |
 | Platform | Windows, Linux, macOS, Android, iOS |
@@ -161,7 +166,9 @@ Chef Happy, Coco si Panda, Jenggo si Koki Ayam, Mochi si Kucing, Pepper Bot, dan
 
 ### Mulai cepat
 
-**Bermain**: unduh `HappyCooking-Setup-1.0.0-win-x64.exe` dari halaman [Releases](../../releases), lalu jalankan.
+**Bermain**: dari halaman [Releases](../../releases) unduh
+- Windows: `HappyCooking-Setup-1.0.1-win-x64.exe` (installer) atau `HappyCooking-1.0.1-win-x64-portable.zip`
+- Android 7.0+: `HappyCooking-1.0.1-android.apk` (izinkan "Instal aplikasi tidak dikenal")
 
 **Build dari source**:
 
@@ -200,6 +207,7 @@ docs/en, docs/id          dokumentasi
 
 - Bahasa Indonesia: [docs/id](docs/id/index.md): [panduan pemain](docs/id/player-guide.md), [arsitektur](docs/id/architecture.md), [panduan konten](docs/id/content-guide.md), [pipeline aset](docs/id/asset-pipeline.md), [build & rilis](docs/id/building-and-release.md)
 - Roadmap: [PLAN.md](PLAN.md) · Catatan pengembangan: [Progress.md](Progress.md)
+- Paket Google Play: [store/play](store/play/README.md) · Kebijakan privasi: [PRIVACY.md](PRIVACY.md)
 
 ### Lisensi
 

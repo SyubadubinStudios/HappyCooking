@@ -48,6 +48,9 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     public string Credit => L["about.credit"];
 
+    /// <summary>Folder-based cloud sync only makes sense where a desktop sync client exists.</summary>
+    public bool CloudSaveSupported { get; } = !OperatingSystem.IsAndroid() && !OperatingSystem.IsIOS();
+
     public string SaveLocation => (Host.Store as SqliteSaveStore)?.DatabasePath ?? L["settings.memoryOnly"];
 
     partial void OnMusicVolumeChanged(double value)

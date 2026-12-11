@@ -7,7 +7,9 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <Version>1.0.0</Version>
+    <!-- Single source of the release version. AndroidVersionCode must go up by one for every Play upload. -->
+    <Version>1.0.1</Version>
+    <AndroidVersionCode>2</AndroidVersionCode>
     <Authors>Ariana Mischa Fadhila</Authors>
     <Company>Syubadubin Studios</Company>
     <Product>Happy Cooking</Product>

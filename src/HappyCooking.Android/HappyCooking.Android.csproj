@@ -5,10 +5,11 @@
     <TargetFramework>net10.0-android</TargetFramework>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <ApplicationId>com.syubadubin.happycooking</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>$(AndroidVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
     <ApplicationTitle>Happy Cooking</ApplicationTitle>
-    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Release: AAB for Google Play plus APK for sideloading. -->
+    <AndroidPackageFormats Condition="'$(Configuration)' == 'Release'">aab;apk</AndroidPackageFormats>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <AnalysisLevel>none</AnalysisLevel>
   </PropertyGroup>

@@ -1,0 +1,6 @@
+Version 1.0.1
+• Android: full-screen play, sound and touch work on more tablets.
+• New adaptive app icon.
+• Language switching now updates every screen immediately.
+• Clearer layout for long island names and the decorating step.
+• Stability and performance improvements.

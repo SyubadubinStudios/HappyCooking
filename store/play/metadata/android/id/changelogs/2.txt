@@ -1,0 +1,6 @@
+Versi 1.0.1
+• Android: layar penuh, suara, dan sentuhan kini berfungsi di lebih banyak tablet.
+• Ikon aplikasi adaptif yang baru.
+• Ganti bahasa kini langsung memperbarui semua layar.
+• Tata letak lebih rapi untuk nama pulau yang panjang dan langkah menghias.
+• Peningkatan stabilitas dan performa.

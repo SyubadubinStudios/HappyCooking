@@ -5,14 +5,14 @@
 
 .EXAMPLE
   pwsh installer/build-installer.ps1
-  pwsh installer/build-installer.ps1 -Version 1.0.1
+  pwsh installer/build-installer.ps1 -Version 1.0.2   # override Directory.Build.props
 
   Output:
     artifacts/installer/HappyCooking-Setup-<version>-win-x64.exe
     artifacts/installer/HappyCooking-<version>-win-x64-portable.zip
 #>
 param(
-    [string]$Version = "1.0.0",
+    [string]$Version = "",
     [string]$Configuration = "Release",
     [string]$Iscc = ""
 )
@@ -21,6 +21,12 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $publish = Join-Path $root "artifacts\publish\win-x64"
 $output = Join-Path $root "artifacts\installer"
+
+# Default version comes from Directory.Build.props (<Version>).
+if (-not $Version) {
+    [xml]$props = Get-Content (Join-Path $root "Directory.Build.props")
+    $Version = ($props.Project.PropertyGroup.Version | Select-Object -First 1)
+}
 
 if (-not $Iscc) {
     $candidates = @(

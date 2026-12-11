@@ -28,6 +28,9 @@ public sealed class Loc : INotifyPropertyChanged
             }
 
             _localizer.Language = value;
+            // Avalonia 12 reflection bindings match the CLR indexer name ("Item");
+            // "Item[]" is the WPF-style name other binding engines listen for.
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item"));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Language)));
             LanguageChanged?.Invoke(value);

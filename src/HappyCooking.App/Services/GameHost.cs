@@ -128,7 +128,9 @@ public sealed class GameHost : IDisposable
 
     public void Save()
     {
-        if (_savesLocked)
+        // A brand-new player who has not typed a name yet has nothing worth keeping; saving
+        // here (e.g. the app going to the background) would skip the name prompt next time.
+        if (_savesLocked || IsNewPlayer)
         {
             return;
         }

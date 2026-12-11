@@ -49,8 +49,8 @@
             <Border Classes="chip" CornerRadius="16" Padding="10">
               <StackPanel Spacing="6">
                 <TextBlock Text="{svc:Tr friends.add}" Classes="heading" FontSize="16" />
-                <TextBox Text="{Binding NewFriendCode}" Watermark="{svc:Tr friends.codeWatermark}" MaxLength="10" />
-                <TextBox Text="{Binding NewFriendName}" Watermark="{svc:Tr friends.nameWatermark}" MaxLength="20" />
+                <TextBox Text="{Binding NewFriendCode}" PlaceholderText="{svc:Tr friends.codeWatermark}" MaxLength="10" />
+                <TextBox Text="{Binding NewFriendName}" PlaceholderText="{svc:Tr friends.nameWatermark}" MaxLength="20" />
                 <Button Classes="small go" Content="{svc:Tr friends.addButton}" Command="{Binding AddFriendCommand}" HorizontalAlignment="Left" />
                 <TextBlock Text="{Binding FriendMessage}" FontWeight="Bold" TextWrapping="Wrap" />
               </StackPanel>
@@ -81,7 +81,7 @@
           <StackPanel Spacing="10">
             <TextBlock Text="{svc:Tr friends.openGift}" Classes="heading" />
             <TextBlock Text="{svc:Tr friends.openHelp}" TextWrapping="Wrap" FontSize="14" />
-            <TextBox Text="{Binding RedeemCode}" Watermark="HC1-...." AcceptsReturn="False" TextWrapping="Wrap" />
+            <TextBox Text="{Binding RedeemCode}" PlaceholderText="HC1-...." AcceptsReturn="False" TextWrapping="Wrap" />
             <Button Classes="go" Content="{svc:Tr friends.open}" Command="{Binding RedeemCommand}" HorizontalAlignment="Left" />
             <TextBlock Text="{Binding RedeemMessage}" FontWeight="Bold" TextWrapping="Wrap" />
           </StackPanel>

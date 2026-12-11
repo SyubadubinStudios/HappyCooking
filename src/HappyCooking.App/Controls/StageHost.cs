@@ -27,6 +27,13 @@ public sealed class StageHost : Decorator
             RenderScale = Stage.RenderScaleFor(quality),
             MaxFramesPerSecond = quality == Core.State.GraphicsQuality.Low ? 30 : 60,
         };
+        // Hidden until the first frame is on screen: building a scene (and, on mobile GPUs,
+        // compiling its shaders) takes a few seconds, and the empty view is a black box.
+        _view.Opacity = 0;
+        _view.Transitions =
+        [
+            new Avalonia.Animation.DoubleTransition { Property = OpacityProperty, Duration = TimeSpan.FromMilliseconds(250) },
+        ];
         _view.Frame += OnFrame;
         _view.RenderFailed += (_, message) => System.Diagnostics.Trace.TraceError($"3D view failed: {message}");
         Child = _view;
@@ -49,8 +56,12 @@ public sealed class StageHost : Decorator
         }
     }
 
+    private int _framesSinceAttach;
+
     private void Attach(Stage? stage)
     {
+        _framesSinceAttach = 0;
+        _view.Opacity = 0;
         _view.Scene = stage?.Scene;
         _view.Camera = stage?.Camera;
         _view.IsRendering = stage is not null;
@@ -62,6 +73,12 @@ public sealed class StageHost : Decorator
 
     private void OnFrame(object? sender, FrameEventArgs e)
     {
+        // Frame fires before the render, so the second call means one frame is ready.
+        if (_framesSinceAttach < 2 && ++_framesSinceAttach == 2)
+        {
+            _view.Opacity = 1;
+        }
+
         // Clamp so a stall (window drag, GC) does not make everything jump.
         Stage?.Update(MathF.Min(e.DeltaSeconds, 0.1f), e.TotalSeconds);
     }

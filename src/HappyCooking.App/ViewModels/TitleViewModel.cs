@@ -25,7 +25,10 @@ public sealed partial class TitleViewModel : PageViewModel
 
     public Bitmap? Logo { get; } = Images.Get("logo.png", 900);
 
-    public string Welcome => Host.IsNewPlayer ? L["title.welcomeNew"] : L.Format("title.welcomeBack", Host.Profile.PlayerName);
+    public string Welcome =>
+        Host.IsNewPlayer ? L["title.welcomeNew"]
+        : string.Equals(Host.Profile.PlayerName, "Chef", StringComparison.OrdinalIgnoreCase) ? L["title.welcomeBackChef"]
+        : L.Format("title.welcomeBack", Host.Profile.PlayerName);
 
     public override void OnActivated()
     {

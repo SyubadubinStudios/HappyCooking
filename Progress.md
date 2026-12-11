@@ -10,6 +10,15 @@
 
 ### Log
 
+**2026-12-11: v1.0.1, Android on a real device + Google Play kit**
+
+- **ThreeNet 0.13.1** (from 0.12). Desktop screenshot tour and 176 tests pass.
+- **Android tested on a Huawei MatePad (Android 10, arm64)**: full play-through (title, name entry, map, cooking every mini-game, result, restaurant, farm, fishing, pets, recipes, trophies, friends, settings, language switch, pause/resume, update install keeps the save) with zero crashes.
+- **Android fixes**: ThreeNet audio aborted the process at start-up, so audio now goes through `IAudioBackend` with an `AudioTrack` mixer on Android. Touch did nothing (`MainViewFactory` for the Avalonia 12 activity lifetime, plus re-tagging UNKNOWN-tool touches). Full-screen immersive mode, keep-screen-on, pause audio and save in `OnPause`. Cloud save is hidden on mobile. 3D views fade in after their first frame.
+- **Bugs fixed for every platform**: settings texts did not switch language live (Avalonia 12 indexer bindings need `"Item"`). The title said "Chef Chef" after the default profile was saved during onboarding. Long island names overlapped the weather text. Map recipe tags slid under the buttons. The decorate progress bar hid under the dock on 16:10 screens.
+- **Android release**: `build-android.ps1` builds a signed **AAB** (Google Play) and **APK**. `-Install` deploys over adb with `android-autoapprove.py`, which taps the vendor install prompts. Adaptive launcher icons. Version and `AndroidVersionCode` are now set only in `Directory.Build.props`.
+- **Google Play kit** in `store/play`: EN + ID listing text (fastlane layout), 512 px icon, 1024×500 feature graphic, 8 phone + 8 real-tablet screenshots per language, and answers for content rating, data safety, target audience and Families policy. Privacy policy: `PRIVACY.md` and `docs/privacy-policy.html`.
+
 **2026-10-20: v1.0 built**
 
 - **Assets (Rodin MCP)**: 6 rigged characters, 7 sculpted dishes and 1 cooking pot (GLB); logo, world map, cast lineup, 13 UI icons and 8 pet portraits.
@@ -52,7 +61,7 @@
 | ThreeNet showcase: HDR, PBR, bloom, particles, ocean, day/night, weather | ✅ |
 | Toon shading | 🟡 Soft PBR "clay" style used instead |
 | Cloud save | 🟡 Synced folder |
-| Platforms | ✅ Desktop · 🟡 Android/iOS compile, not yet store-released |
+| Platforms | ✅ Desktop · ✅ Android (device-tested, Play kit ready) · 🟡 iOS compiles, needs macOS |
 
 ### Known limitations
 
@@ -66,6 +75,15 @@
 ## Bahasa Indonesia
 
 ### Catatan
+
+**2026-12-11: v1.0.1, Android di perangkat nyata + paket Google Play**
+
+- **ThreeNet 0.13.1** (dari 0.12). Tur screenshot desktop dan 176 tes lulus.
+- **Android diuji di Huawei MatePad (Android 10, arm64)**: dimainkan dari awal sampai akhir (judul, isi nama, peta, semua mini-game memasak, hasil, restoran, kebun, memancing, hewan, resep, trofi, teman, pengaturan, ganti bahasa, jeda/lanjut, instal pembaruan tetap menyimpan progres) tanpa crash sama sekali.
+- **Perbaikan Android**: audio ThreeNet membuat aplikasi berhenti paksa saat mulai, jadi audio kini lewat `IAudioBackend` dengan mixer `AudioTrack` di Android. Sentuhan tidak berfungsi (`MainViewFactory` untuk lifetime activity Avalonia 12, plus penandaan ulang sentuhan bertipe UNKNOWN). Mode layar penuh imersif, layar tetap menyala, audio dijeda dan progres disimpan di `OnPause`. Simpan cloud disembunyikan di mobile. Tampilan 3D muncul perlahan setelah frame pertama.
+- **Bug yang diperbaiki untuk semua platform**: teks pengaturan tidak langsung berganti bahasa (binding indexer Avalonia 12 butuh `"Item"`). Layar judul menampilkan "Chef Chef" karena profil default tersimpan saat onboarding. Nama pulau yang panjang menimpa teks cuaca. Label resep di peta tertutup tombol. Progress bar menghias tersembunyi di bawah dock pada layar 16:10.
+- **Rilis Android**: `build-android.ps1` membuat **AAB** (Google Play) dan **APK** bertanda tangan. `-Install` memasang lewat adb dengan `android-autoapprove.py` yang mengetuk dialog instal vendor. Ikon launcher adaptif. Versi dan `AndroidVersionCode` kini hanya diatur di `Directory.Build.props`.
+- **Paket Google Play** di `store/play`: teks listing EN + ID (format fastlane), ikon 512 px, grafis fitur 1024×500, 8 screenshot ponsel + 8 screenshot tablet asli per bahasa, serta jawaban untuk rating konten, keamanan data, target audiens, dan kebijakan keluarga. Kebijakan privasi: `PRIVACY.md` dan `docs/privacy-policy.html`.
 
 **2026-10-20: v1.0 selesai dibangun**
 
@@ -109,7 +127,7 @@
 | Pamer ThreeNet: HDR, PBR, bloom, partikel, laut, siang/malam, cuaca | ✅ |
 | Toon shading | 🟡 Memakai gaya PBR lembut "tanah liat" |
 | Simpan cloud | 🟡 Folder tersinkron |
-| Platform | ✅ Desktop · 🟡 Android/iOS ter-compile, belum rilis di toko aplikasi |
+| Platform | ✅ Desktop · ✅ Android (diuji di perangkat, paket Play siap) · 🟡 iOS ter-compile, butuh macOS |
 
 ### Keterbatasan yang diketahui
 

@@ -19,7 +19,7 @@
       <Border Classes="sticker" Padding="22,14" HorizontalAlignment="Center">
         <StackPanel Spacing="10" Width="420">
           <TextBlock Text="{Binding Welcome}" Classes="heading" TextAlignment="Center" TextWrapping="Wrap" />
-          <TextBox IsVisible="{Binding AskName}" Text="{Binding PlayerName}" Watermark="{svc:Tr title.namePrompt}"
+          <TextBox IsVisible="{Binding AskName}" Text="{Binding PlayerName}" PlaceholderText="{svc:Tr title.namePrompt}"
                    MaxLength="16" HorizontalContentAlignment="Center" FontSize="20" />
         </StackPanel>
       </Border>

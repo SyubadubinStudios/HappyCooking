@@ -120,13 +120,14 @@
       </Border>
 
       <!-- Decorate: tap anywhere on the plate -->
-      <Grid IsVisible="{Binding IsDecorate}" HorizontalAlignment="Center">
+      <!-- Plate and progress stacked: a negative margin here slid the bar under the dock on 16:10 tablets. -->
+      <StackPanel IsVisible="{Binding IsDecorate}" HorizontalAlignment="Center" Spacing="12">
         <Border x:Name="PlatePad" Width="230" Height="230" CornerRadius="115" Background="White"
                 BorderBrush="{StaticResource InkBrush}" BorderThickness="4" BoxShadow="0 6 0 0 #2B2A6B" Cursor="Hand">
           <Border Margin="26" CornerRadius="90" Background="{Binding RecipeSwatch}" Opacity="0.85" IsHitTestVisible="False" />
         </Border>
-        <ProgressBar Value="{Binding StepProgress}" Maximum="100" Width="200" VerticalAlignment="Bottom" Margin="0,0,0,-24" IsHitTestVisible="False" />
-      </Grid>
+        <ProgressBar Value="{Binding StepProgress}" Maximum="100" Width="200" IsHitTestVisible="False" />
+      </StackPanel>
 
       <!-- The one big button -->
       <Button x:Name="ActionButton" IsVisible="{Binding ShowActionButton}" Classes="primary" HorizontalAlignment="Center"

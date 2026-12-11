@@ -17,6 +17,7 @@
   "title.play": { "en": "Let's cook!", "id": "Ayo masak!" },
   "title.welcomeNew": { "en": "Hello, little chef! What's your name?", "id": "Halo, koki cilik! Siapa namamu?" },
   "title.welcomeBack": { "en": "Welcome back, Chef {0}!", "id": "Selamat datang kembali, Chef {0}!" },
+  "title.welcomeBackChef": { "en": "Welcome back, Chef!", "id": "Selamat datang kembali, Chef!" },
   "title.namePrompt": { "en": "Type your name", "id": "Tulis namamu" },
 
   "about.credit": { "en": "Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios · Made by Ariana Mischa Fadhila of Syubadubin Studios", "id": "Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios" },

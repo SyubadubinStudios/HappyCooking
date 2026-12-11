@@ -44,11 +44,14 @@
               <Button Content="{svc:Tr settings.high}" Classes.butter="{Binding IsHigh}" Command="{Binding SetGraphicsCommand}" CommandParameter="2" />
             </StackPanel>
 
-            <TextBlock Text="{svc:Tr settings.cloud}" Classes="heading" />
-            <TextBlock Text="{svc:Tr settings.cloudHelp}" TextWrapping="Wrap" FontSize="14" />
-            <TextBox Text="{Binding CloudFolder}" Watermark="C:\Users\...\OneDrive\HappyCooking" />
-            <Button Classes="go" Content="{svc:Tr settings.syncNow}" Command="{Binding SyncCloudCommand}" HorizontalAlignment="Left" />
-            <TextBlock Text="{Binding CloudStatus}" FontWeight="Bold" TextWrapping="Wrap" />
+            <!-- Folder sync needs a desktop sync client (OneDrive, Dropbox...); hidden on phones and tablets. -->
+            <StackPanel Spacing="12" IsVisible="{Binding CloudSaveSupported}">
+              <TextBlock Text="{svc:Tr settings.cloud}" Classes="heading" />
+              <TextBlock Text="{svc:Tr settings.cloudHelp}" TextWrapping="Wrap" FontSize="14" />
+              <TextBox Text="{Binding CloudFolder}" PlaceholderText="C:\Users\...\OneDrive\HappyCooking" />
+              <Button Classes="go" Content="{svc:Tr settings.syncNow}" Command="{Binding SyncCloudCommand}" HorizontalAlignment="Left" />
+              <TextBlock Text="{Binding CloudStatus}" FontWeight="Bold" TextWrapping="Wrap" />
+            </StackPanel>
             <TextBlock Text="{Binding SaveLocation}" Classes="small" TextWrapping="Wrap" />
           </StackPanel>
         </Border>

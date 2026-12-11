@@ -13,6 +13,8 @@ public partial class App : Application
     /// <summary>Start options set by the platform head before the app runs.</summary>
     public static AppOptions Options { get; set; } = new();
 
+    private static ShellView? _mobileRoot;
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
@@ -26,6 +28,25 @@ public partial class App : Application
             case IClassicDesktopStyleApplicationLifetime desktop:
                 desktop.MainWindow = new MainWindow { DataContext = shell };
                 desktop.ShutdownRequested += (_, _) => host.Dispose();
+                break;
+            case IActivityApplicationLifetime activity:
+                // Android (Avalonia 12) asks for its view through a factory, again whenever the
+                // activity is recreated: hand back the same view (detached from its old host)
+                // so game state and the 3D stage survive.
+                activity.MainViewFactory = () =>
+                {
+                    if (_mobileRoot is { } existing)
+                    {
+                        if (existing.Parent is ContentControl old)
+                        {
+                            old.Content = null;
+                        }
+
+                        return existing;
+                    }
+
+                    return _mobileRoot = new ShellView { DataContext = shell };
+                };
                 break;
             case ISingleViewApplicationLifetime single:
                 single.MainView = new ShellView { DataContext = shell };

@@ -41,13 +41,18 @@ ThreeNet menyertakan inti native untuk `win-x64`, `linux-x64`, `osx-arm64`, `osx
 powershell -ExecutionPolicy Bypass -File installer/build-installer.ps1
 ```
 
-Skrip ini mem-publish build `win-x64` self-contained lalu menjalankan Inno Setup (`ISCC.exe installer/HappyCooking.iss`). Hasilnya:
+Skrip ini menjalankan tes, mem-publish build `win-x64` self-contained, lalu menjalankan Inno Setup (`ISCC.exe installer/HappyCooking.iss`). Hasilnya:
 
 ```
-artifacts/installer/HappyCooking-Setup-1.0.0-win-x64.exe
+artifacts/installer/HappyCooking-Setup-<versi>-win-x64.exe
+artifacts/installer/HappyCooking-<versi>-win-x64-portable.zip
 ```
 
-Lampirkan file itu ke rilis GitHub.
+Lampirkan kedua file itu ke rilis GitHub.
+
+## Penomoran versi
+
+`Directory.Build.props` adalah satu-satunya sumber versi: `<Version>` (misalnya `1.0.1`) dan `<AndroidVersionCode>` (bilangan bulat yang wajib naik satu setiap kali mengunggah ke Google Play). Kedua skrip build membaca nilai ini; pakai `-Version` / `-VersionCode` hanya untuk menimpanya.
 
 ## Android
 
@@ -57,7 +62,7 @@ dotnet publish src/HappyCooking.Android -c Release
 
 Perintah ini menghasilkan APK untuk `android-arm64` dan `android-x64` (minimal API 24, mode landscape).
 
-Untuk APK rilis yang ditandatangani, gunakan skripnya. Keystore tidak pernah disimpan di repo; simpan cadangannya (beserta file kata sandinya), karena setiap pembaruan berikutnya wajib ditandatangani dengan kunci yang sama:
+Untuk rilis yang ditandatangani, gunakan skripnya. Skrip ini membuat **AAB** (Android App Bundle, format wajib Google Play) sekaligus **APK** (untuk instal langsung dan rilis GitHub). Keystore tidak pernah disimpan di repo; simpan cadangannya (beserta file kata sandinya), karena setiap pembaruan berikutnya wajib ditandatangani dengan kunci yang sama:
 
 ```powershell
 # sekali saja: buat keystore (keytool ada di JDK)
@@ -65,9 +70,30 @@ keytool -genkeypair -keystore happycooking.keystore -alias happycooking -keyalg 
 
 # file kunci berisi tiga baris: HC_KEYSTORE=<lokasi>, HC_KEY_ALIAS=happycooking, HC_KEY_PASS=<kata sandi>
 powershell -ExecutionPolicy Bypass -File installer/build-android.ps1 -KeyFile C:\path\happycooking.keystore.txt
+
+# build, pasang ke perangkat yang terhubung, lalu jalankan game
+powershell -ExecutionPolicy Bypass -File installer/build-android.ps1 -KeyFile C:\path\happycooking.keystore.txt -Install
 ```
 
-Hasil: `artifacts/android/HappyCooking-1.0.0-android.apk`. Pasang dengan mengaktifkan "Instal aplikasi tidak dikenal" di perangkat, atau lewat `adb install`.
+Hasil:
+
+```
+artifacts/android/HappyCooking-<versi>-android.aab   unggah ke Google Play
+artifacts/android/HappyCooking-<versi>-android.apk   instal langsung / rilis GitHub
+```
+
+Pasang APK dengan mengaktifkan "Instal aplikasi tidak dikenal" di perangkat, atau lewat `adb install`. Dengan `-Install`, skrip memanggil `installer/android-autoapprove.py` yang menjalankan `adb install -r` lalu mengetuk dialog konfirmasi vendor (misalnya layar keamanan "Lanjutkan" dan "Pasang" milik Huawei) lewat `uiautomator`. Skrip hanya mengetuk tombol persetujuan di dalam paket installer dan keamanan, dan tidak pernah mengetuk promosi toko aplikasi yang muncul di layar tersebut.
+
+### Catatan Android
+
+- **Audio**: audio native ThreeNet membuat proses berhenti paksa di Android (backend audio Rust-nya butuh konteks Android yang tidak pernah didaftarkan), jadi `Sfx` mengambil backend dari `Sfx.CreateBackend`. Android mengisinya dengan `AndroidAudioBackend`, yaitu `SoftwareMixer` yang mengalirkan suara ke `AudioTrack`. Desktop tetap memakai audio ThreeNet.
+- **Sentuhan**: `MainActivity.DispatchTouchEvent` menandai ulang sentuhan bertipe alat *unknown* (adb `input`, sebagian panel murah dan emulator) menjadi *finger*, karena kalau tidak Avalonia mengabaikannya.
+- **Uji dengan profil demo**: `adb shell touch /data/local/tmp/happycooking-demo` membuat peluncuran berikutnya memakai profil demo (tidak pernah disimpan). Hapus file itu setelah selesai.
+- Aplikasi tidak meminta izin apa pun (tanpa INTERNET), menargetkan API 36, dan berjalan layar penuh dalam posisi mendatar.
+
+## Google Play
+
+Listing toko, grafis, screenshot, dan jawaban untuk setiap formulir Play Console (rating konten, keamanan data, target audiens, kebijakan keluarga) ada di [`store/play/README.md`](../../store/play/README.md). Kebijakan privasi ada di [`PRIVACY.md`](../../PRIVACY.md) (juga [`docs/privacy-policy.html`](../privacy-policy.html) untuk hosting web). Buat ulang ikon launcher, ikon Play, dan grafis fitur dengan `python tools/art/make_store_assets.py`.
 
 ## iOS
 

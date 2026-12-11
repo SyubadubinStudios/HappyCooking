@@ -1,3 +1,4 @@
+using HappyCooking.App.Services.Audio;
 using ThreeNet;
 
 namespace HappyCooking.App.Services;
@@ -23,10 +24,9 @@ public enum Sound
 public sealed class Sfx : IDisposable
 {
     private const int Rate = 22050;
-    private readonly AudioEngine? _engine;
-    private readonly Dictionary<Sound, AudioClip> _clips = [];
-    private AudioClip? _music;
-    private SoundInstance? _musicInstance;
+    private readonly IAudioBackend? _engine;
+    private readonly Dictionary<Sound, int> _clips = [];
+    private int _music = -1;
     private float _effectsVolume = 0.8f;
     private float _musicVolume = 0.6f;
 
@@ -34,14 +34,22 @@ public sealed class Sfx : IDisposable
     {
         try
         {
-            _engine = AudioEngine.Open();
+            _engine = CreateBackend?.Invoke() ?? new ThreeNetAudioBackend();
             Build();
         }
-        catch (Exception ex) when (ex is ThreeNetException or DllNotFoundException or InvalidOperationException)
+        catch (Exception ex) when (ex is ThreeNetException or DllNotFoundException or InvalidOperationException
+            or EntryPointNotFoundException or PlatformNotSupportedException)
         {
+            _engine?.Dispose();
             _engine = null;
         }
     }
+
+    /// <summary>
+    /// Platform hook: a head that cannot use ThreeNet audio (Android) sets this before the
+    /// app starts. Null means the ThreeNet engine.
+    /// </summary>
+    public static Func<IAudioBackend>? CreateBackend { get; set; }
 
     public bool IsAvailable => _engine is not null;
 
@@ -57,7 +65,7 @@ public sealed class Sfx : IDisposable
         set
         {
             _musicVolume = Math.Clamp(value, 0f, 1f);
-            _musicInstance?.Update(o => o with { Gain = _musicVolume * 0.35f });
+            _engine?.SetLoopGain(_musicVolume * 0.35f);
         }
     }
 
@@ -68,21 +76,21 @@ public sealed class Sfx : IDisposable
             return;
         }
 
-        var options = SoundOptions.Flat(_effectsVolume);
-        options.Pitch = pitch;
-        _engine.Play(clip, ref options);
+        _engine.Play(clip, _effectsVolume, pitch);
     }
 
     public void StartMusic()
     {
-        if (_engine is null || _music is null || _musicInstance is { IsPlaying: true })
+        if (_engine is null || _music < 0 || _engine.IsLoopPlaying)
         {
             return;
         }
 
-        var options = SoundOptions.Flat(_musicVolume * 0.35f, loop: true);
-        _musicInstance = _engine.Play(_music, ref options);
+        _engine.PlayLoop(_music, _musicVolume * 0.35f);
     }
+
+    /// <summary>Mutes everything while the app is in the background (mobile lifecycle).</summary>
+    public void SetPaused(bool paused) => _engine?.SetPaused(paused);
 
     private void Build()
     {
@@ -95,10 +103,10 @@ public sealed class Sfx : IDisposable
         Add(Sound.Splash, Noise(0.35f, 0.35f, decay: 9));
         Add(Sound.LevelUp, Arpeggio([523, 659, 784, 1047, 1319], 0.1f, 0.45f));
         Add(Sound.Sizzle, Noise(0.6f, 0.15f, decay: 3));
-        _music = _engine!.CreateClip(Music(), 1, Rate);
+        _music = _engine!.CreateClip(Music(), Rate);
     }
 
-    private void Add(Sound sound, float[] samples) => _clips[sound] = _engine!.CreateClip(samples, 1, Rate);
+    private void Add(Sound sound, float[] samples) => _clips[sound] = _engine!.CreateClip(samples, Rate);
 
     private static float[] Tone(float freq, float seconds, float gain, float decay)
     {
@@ -233,9 +241,5 @@ public sealed class Sfx : IDisposable
         return data;
     }
 
-    public void Dispose()
-    {
-        _musicInstance?.Stop();
-        _engine?.Dispose();
-    }
+    public void Dispose() => _engine?.Dispose();
 }

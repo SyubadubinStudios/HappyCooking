@@ -29,7 +29,9 @@
 
 ### v1.2: Mobile release
 
-- [ ] Signed Android release (Play Store) and iOS build on macOS (App Store, kids category compliance)
+- [x] Signed Android release: AAB + APK, tested on a tablet, Google Play kit in `store/play` (v1.0.1)
+- [ ] Publish on Google Play (closed test, then production)
+- [ ] iOS build on macOS (App Store, kids category compliance)
 - [ ] Platform cloud save (Google Play Games, iCloud key-value) in addition to synced folders
 - [ ] Performance profiling on low-end tablets
 
@@ -72,7 +74,9 @@
 
 ### v1.2: Rilis mobile
 
-- [ ] Rilis Android bertanda tangan (Play Store) dan build iOS di macOS (App Store, kepatuhan kategori anak)
+- [x] Rilis Android bertanda tangan: AAB + APK, diuji di tablet, paket Google Play di `store/play` (v1.0.1)
+- [ ] Terbit di Google Play (uji tertutup, lalu produksi)
+- [ ] Build iOS di macOS (App Store, kepatuhan kategori anak)
 - [ ] Simpan cloud bawaan platform (Google Play Games, iCloud) selain folder tersinkron
 - [ ] Profiling performa di tablet kelas bawah
 
